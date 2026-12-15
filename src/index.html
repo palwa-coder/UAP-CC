@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-density="cozy" data-font="sans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NoteKu — Manajemen Catatan Online</title>
+<meta name="description" content="NoteKu adalah aplikasi manajemen catatan online yang ringan: tulis, sematkan, arsipkan, dan temukan catatanmu dalam hitungan detik.">
+<meta name="theme-color" content="#12a150">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app" id="app">
+<aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+<div class="brand">
+<span class="brand-mark" aria-hidden="true">✎</span>
+<span class="brand-text"><strong>NoteKu</strong><small>Catatan online</small></span>
+<button class="icon-btn only-mobile" id="closeSidebar" aria-label="Tutup menu">✕</button>
+</div>
+<button class="btn btn-primary btn-new" id="newNote"><span aria-hidden="true">＋</span> Catatan baru <kbd>N</kbd></button>
+<nav class="nav" id="nav" aria-label="Kategori catatan">
+<button class="nav-item is-active" data-view="all"><span class="nav-ico" aria-hidden="true">▤</span><span class="nav-label">Semua catatan</span><span class="count" data-count="all">0</span></button>
+<button class="nav-item" data-view="pinned"><span class="nav-ico" aria-hidden="true">✦</span><span class="nav-label">Tersemat</span><span class="count" data-count="pinned">0</span></button>
+<button class="nav-item" data-view="archive"><span class="nav-ico" aria-hidden="true">⊟</span><span class="nav-label">Arsip</span><span class="count" data-count="archive">0</span></button>
+<button class="nav-item" data-view="trash"><span class="nav-ico" aria-hidden="true">⌫</span><span class="nav-label">Sampah</span><span class="count" data-count="trash">0</span></button>
+</nav>
+<div class="side-sec">
+<div class="side-head"><span>Tampilan tersimpan</span><button class="mini-btn" id="saveView" title="Simpan tampilan saat ini" aria-label="Simpan tampilan saat ini">＋</button></div>
+<div class="saved" id="savedViews"></div>
+</div>
+<div class="side-sec">
+<div class="side-head"><span>Tag</span><button class="mini-btn" id="clearTags" title="Bersihkan filter tag" aria-label="Bersihkan filter tag">⟲</button></div>
+<div class="tags" id="tagList"></div>
+</div>
+<div class="side-sec">
+<div class="side-head"><span>Tampilan</span></div>
+<div class="ctrl">
+<div class="ctrl-row"><span>Kepadatan</span><div class="seg seg-sm" id="densitySeg"><button data-density="compact">Ringkas</button><button data-density="cozy">Nyaman</button></div></div>
+<div class="ctrl-row"><span>Huruf editor</span><span class="select-wrap select-sm"><select id="fontSel" aria-label="Jenis huruf editor"><option value="sans">Sans</option><option value="serif">Serif</option><option value="mono">Mono</option></select></span></div>
+<div class="ctrl-col"><span>Ukuran teks <b id="sizeVal">15px</b></span><input type="range" id="sizeRange" min="13" max="20" step="1" value="15" aria-label="Ukuran teks editor"></div>
+<div class="ctrl-row"><span>Mode malam</span><button class="switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Mode malam"><span></span></button></div>
+<div class="ctrl-row"><span>Buka di pratinjau</span><button class="switch" id="previewSwitch" role="switch" aria-checked="false" aria-label="Selalu buka mode pratinjau"><span></span></button></div>
+</div>
+</div>
+<div class="side-foot">
+<div class="meter"><div class="meter-bar"><i id="meterFill"></i></div><small id="meterText">0 KB terpakai</small></div>
+<div class="foot-actions"><button class="ghost-btn" id="exportAll">⤓ Ekspor</button><button class="ghost-btn" id="importBtn">⤒ Impor</button></div>
+</div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<main class="main">
+<header class="topbar">
+<button class="icon-btn only-mobile" id="openSidebar" aria-label="Buka menu">☰</button>
+<div class="head-title"><h1 id="viewTitle">Semua catatan</h1><p id="viewSub">0 catatan</p></div>
+<div class="search">
+<span class="search-ico" aria-hidden="true">⌕</span>
+<input id="search" type="search" placeholder="Cari judul, isi, atau tag…" autocomplete="off" aria-label="Cari catatan">
+<button class="clear-search" id="clearSearch" hidden aria-label="Hapus pencarian">✕</button>
+<kbd>/</kbd>
+</div>
+<div class="tools">
+<span class="select-wrap"><select id="sort" aria-label="Urutkan catatan">
+<option value="updated">Terbaru diubah</option>
+<option value="created">Terbaru dibuat</option>
+<option value="oldest">Paling lama</option>
+<option value="az">Judul A–Z</option>
+<option value="za">Judul Z–A</option>
+<option value="manual">Urutan manual</option>
+</select></span>
+<div class="seg seg-icon" id="layoutSeg"><button data-layout="grid" aria-label="Tampilan kartu" title="Kartu">▦</button><button data-layout="list" aria-label="Tampilan baris" title="Baris">☰</button></div>
+<button class="icon-btn" id="selectAll" aria-label="Pilih semua catatan" title="Pilih semua">☑</button>
+<button class="icon-btn" id="helpBtn" aria-label="Pintasan keyboard" title="Pintasan keyboard">?</button>
+<button class="btn btn-danger-soft" id="emptyTrash" hidden>Kosongkan sampah</button>
+</div>
+</header>
+<div class="filterbar"><div class="chips" id="tagChips"></div><span class="hint" id="dragHint"></span></div>
+<section class="content" id="content">
+<div class="notes" id="notes" data-layout="grid"></div>
+<div class="empty" id="empty" hidden>
+<div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
+<h2 id="emptyTitle">Belum ada catatan</h2>
+<p id="emptyText">Mulai tulis ide pertamamu.</p>
+<button class="btn btn-primary" id="emptyAction">＋ Catatan baru</button>
+</div>
+</section>
+</main>
+<aside class="drawer" id="drawer" aria-label="Detail catatan" aria-hidden="true">
+<div class="drawer-inner">
+<div class="drawer-head">
+<button class="icon-btn" id="closeDrawer" aria-label="Tutup detail">✕</button>
+<span class="save-state" id="saveState"><i></i> Tersimpan</span>
+<div class="drawer-actions">
+<button class="icon-btn" id="dPin" title="Sematkan" aria-label="Sematkan">✦</button>
+<button class="icon-btn" id="dArchive" title="Arsipkan" aria-label="Arsipkan">⊟</button>
+<button class="icon-btn" id="dCopy" title="Duplikat" aria-label="Duplikat">⧉</button>
+<button class="icon-btn" id="dDownload" title="Unduh .md" aria-label="Unduh sebagai markdown">⤓</button>
+<button class="icon-btn danger" id="dDelete" title="Hapus" aria-label="Hapus">⌫</button>
+</div>
+</div>
+<div class="drawer-body" id="drawerBody">
+<div class="trash-banner" id="trashBanner" hidden><span>⌫ Catatan ini ada di sampah</span><div class="tb-actions"><button class="ghost-btn" id="dRestore">↺ Pulihkan</button><button class="ghost-btn danger" id="dPurge">⌦ Hapus permanen</button></div></div>
+<div class="swatches" id="swatches" role="group" aria-label="Warna catatan"></div>
+<input id="dTitle" class="d-title" placeholder="Judul catatan" maxlength="120" aria-label="Judul catatan">
+<div class="d-meta" id="dMeta"></div>
+<div class="d-tags"><div class="tag-chips" id="dTags"></div><input id="dTagInput" list="tagOptions" placeholder="+ tag" maxlength="24" aria-label="Tambah tag"><datalist id="tagOptions"></datalist></div>
+<div class="editor-tabs" id="editorTabs"><button data-mode="write" class="is-active">✎ Tulis</button><button data-mode="preview">◫ Pratinjau</button><span class="md-hint">Markdown &amp; checklist</span></div>
+<textarea id="dBody" class="d-body" spellcheck="true" placeholder="Tulis sesuatu…&#10;&#10;- [ ] tugas pertama&#10;**tebal**, *miring*, `kode`" aria-label="Isi catatan"></textarea>
+<div id="dPreview" class="d-preview" hidden></div>
+</div>
+<div class="drawer-foot"><span id="dStats">0 kata</span><span id="dUpdated"></span></div>
+</div>
+</aside>
+</div>
+<div class="bulkbar" id="bulkbar" hidden>
+<span class="bulk-count"><b id="bulkCount">0</b> dipilih</span>
+<div class="bulk-actions">
+<button data-bulk="pin">✦ Sematkan</button>
+<button data-bulk="archive">⊟ Arsipkan</button>
+<button data-bulk="tag">⌗ Tag</button>
+<button data-bulk="restore" hidden>↺ Pulihkan</button>
+<button data-bulk="delete" class="danger">⌫ Hapus</button>
+<button data-bulk="purge" class="danger" hidden>⌦ Permanen</button>
+<button data-bulk="clear" class="quiet">Batal</button>
+</div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-root" id="modalRoot" hidden>
+<div class="modal-scrim" id="modalScrim"></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<h3 id="modalTitle"></h3>
+<div class="modal-body" id="modalBody"></div>
+<div class="modal-actions" id="modalActions"></div>
+</div>
+</div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
