@@ -8,22 +8,20 @@
 - [x] `Dockerfile` (`node:20-alpine`)
 - [x] `compose.yaml` (service `web` + `db`, volume `pgdata`, network `noteku-network`, healthcheck `web` & `db`)
 - [x] `.gitignore`, `.dockerignore`, `.env.example`
-- [x] `README.md` (tinggal isi Nama lengkap & NPM anggota di tabel Identitas Kelompok)
+- [x] `README.md` (Identitas kelompok lengkap)
 - [x] Diagram Arsitektur Docker (`docs/arsitektur-docker.png`)
-- [x] PPT Presentasi UAP (`docs/PPT_UAP_NoteKu.pptx`) — tinggal isi Nama & NPM + tempel screenshot demo
+- [x] PPT Presentasi UAP (`docs/PPT_UAP_NoteKu.pptx`) — tinggal tempel screenshot demo
 - [x] `docs/checklist-demo.md`
 
 ### Sisa Tugas Sebelum Demo
-1. **Isi Identitas Kelompok di `README.md` & Slide 1 `docs/PPT_UAP_NoteKu.pptx`**
-   - Lengkapi Nama Lengkap dan NPM masing-masing anggota kelompok.
-2. **Pengujian & Screenshot di Laptop yang Terpasang Docker (`docs/screenshots/`)**
+1. **Pengujian & Screenshot di Laptop yang Terpasang Docker (`docs/screenshots/`)**
    - `01-docker-build.png` — output `docker compose build`
    - `02-compose-up.png` — output `docker compose up -d`
    - `03-docker-ps.png` — output `docker compose ps` (status `healthy`)
    - `04-web-browser.png` — aplikasi berjalan di `http://localhost:8080`
    - `05-tabel-notes.png` — isi tabel `notes` di PostgreSQL (`SELECT id, title, pinned FROM notes;`)
    - Tempelkan screenshot tersebut ke slide Demo pada `docs/PPT_UAP_NoteKu.pptx`.
-3. **Pendataan Kelompok**
+2. **Pendataan Kelompok**
    - Isi Nama, NPM, dan tema aplikasi di Google Sheets Daftar Kelompok UAP.
 
 ---

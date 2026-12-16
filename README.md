@@ -8,11 +8,11 @@ Aplikasi web manajemen catatan online (**NoteKu**) berbasis HTML, CSS, JavaScrip
 
 | No | Nama / GitHub | NPM | Peran / Tugas |
 |----|---------------|-----|---------------|
-| 1  | *(Isi Nama Lengkap)* — `@palwa-coder` | *(Isi NPM)* | Frontend & UI/UX (`src/`) |
-| 2  | *(Isi Nama Lengkap)* — `@RDSaputraaa` | *(Isi NPM)* | Dockerfile, Backend Express & PostgreSQL (`Dockerfile`, `server.js`, `compose.yaml`) |
-| 3  | *(Isi Nama Lengkap)* — `@fahmifarizi` | *(Isi NPM)* | Konfigurasi Environment, Healthcheck, Network, & Dokumentasi (`.env.example`, `.gitignore`, `README.md`) |
-| 4  | *(Isi Nama Lengkap)* — `@msultanchaniago` | *(Isi NPM)* | Penyempurnaan API/DB Seed, Diagram Arsitektur, & PPT Presentasi (`server.js`, `docs/`) |
-| 5  | *(Isi Nama Lengkap Anggota 5 — hapus baris jika 4 orang)* | *(Isi NPM)* | Pengujian Demo & Pengambilan Screenshot (`docs/screenshots/`) |
+| 1  | Palwa Abiyu Jaya — `@palwa-coder` | `2417051002` | Frontend & UI/UX (`src/`) |
+| 2  | Risky Dwi Saputra — `@RDSaputraaa` | `2417051009` | Dockerfile, Backend Express & PostgreSQL (`Dockerfile`, `server.js`, `compose.yaml`) |
+| 3  | Meidina Aulia | `2417051038` | Konfigurasi Environment, Healthcheck, Network, & Dokumentasi (`.env.example`, `.gitignore`, `README.md`) |
+| 4  | Naura Azura | `2417051005` | Pengujian Demo & Pengambilan Screenshot (`docs/screenshots/`) |
+| 5  | M. Sultan Chaniago — `@msultanchaniago` | `2457051003` | Penyempurnaan API/DB Seed, Diagram Arsitektur, & PPT Presentasi (`server.js`, `docs/`) |
 
 ---
 
