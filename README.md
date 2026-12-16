@@ -11,8 +11,8 @@ Aplikasi web manajemen catatan online (**NoteKu**) berbasis HTML, CSS, JavaScrip
 | 1  | Palwa Abiyu Jaya — `@palwa-coder` | `2417051002` | Frontend & UI/UX (`src/`) |
 | 2  | Risky Dwi Saputra — `@RDSaputraaa` | `2417051009` | Dockerfile, Backend Express & PostgreSQL (`Dockerfile`, `server.js`, `compose.yaml`) |
 | 3  | Meidina Aulia | `2417051038` | Konfigurasi Environment, Healthcheck, Network, & Dokumentasi (`.env.example`, `.gitignore`, `README.md`) |
-| 4  | Naura Azura | `2417051005` | Pengujian Demo & Pengambilan Screenshot (`docs/screenshots/`) |
-| 5  | M. Sultan Chaniago — `@msultanchaniago` | `2457051003` | Penyempurnaan API/DB Seed, Diagram Arsitektur, & PPT Presentasi (`server.js`, `docs/`) |
+| 4  | Naura Azura | `2417051005` | Diagram Arsitektur & PPT Presentasi (`docs/`) |
+| 5  | M. Sultan Chaniago — `@msultanchaniago` | `2457051003` | Penyempurnaan API/DB Seed, Pengujian Demo & Pengambilan Screenshot (`server.js`, `docs/screenshots/`) |
 
 ---
 
