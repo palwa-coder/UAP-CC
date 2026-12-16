@@ -154,10 +154,18 @@
   }
 
   function persist() {
+    var payload = JSON.stringify({ notes: notes, prefs: prefs, savedViews: savedViews });
     try {
-      localStorage.setItem(KEY, JSON.stringify({ notes: notes, prefs: prefs, savedViews: savedViews }));
+      localStorage.setItem(KEY, payload);
     } catch (e) {
       toast('Penyimpanan browser penuh. Ekspor lalu hapus sebagian catatan.', { kind: 'warn', icon: '!', duration: 6000 });
+    }
+    if (typeof fetch === 'function') {
+      fetch('/api/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload
+      }).catch(function () {});
     }
     meter();
   }
@@ -1392,4 +1400,23 @@
   bind();
   renderAll(true);
   meter();
+
+  if (typeof fetch === 'function') {
+    fetch('/api/state')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.notes)) {
+          notes = data.notes;
+          savedViews = Array.isArray(data.savedViews) ? data.savedViews : savedViews;
+          if (data.prefs) Object.keys(prefs).forEach(function (k) { if (data.prefs[k] !== undefined) prefs[k] = data.prefs[k]; });
+          localStorage.setItem(KEY, JSON.stringify({ notes: notes, prefs: prefs, savedViews: savedViews }));
+          applyPrefs();
+          renderAll(true);
+          meter();
+        } else {
+          persist();
+        }
+      })
+      .catch(function () {});
+  }
 })();

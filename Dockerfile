@@ -1,8 +1,13 @@
-FROM nginx:alpine
+FROM node:20-alpine
 
-# Hapus konfigurasi default bawaan jika perlu, lalu salin file web statis ke direktori nginx
-COPY src/ /usr/share/nginx/html/
+WORKDIR /app
 
-EXPOSE 80
+COPY package*.json ./
+RUN npm install --omit=dev
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY server.js ./
+COPY src/ ./src/
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
