@@ -59,11 +59,11 @@
       },
       {
         title: 'Notulen rapat kelompok', tags: ['kuliah', 'kerja'], color: 'default', pinned: false, age: 2 * h, created: 2 * d,
-        body: 'Rabu, 20.15 — ruang baca lantai 2.\n\n## Keputusan\n- Tema aplikasi: manajemen catatan online\n- Stack: HTML, CSS, JS di depan, PHP tipis di belakang\n-数据库 tidak dipakai untuk fitur berat, cukup satu tabel notes\n\n## Tindak lanjut\n- [ ] Kirim draf Dockerfile sebelum Jumat\n- [x] Buat repo dan undang semua anggota\n- [ ] Susun 8 slide PPT\n\nCatatan: demo maksimal 10 menit, sisanya tanya jawab.'
+        body: 'Rabu, 20.15 — ruang baca lantai 2.\n\n## Keputusan\n- Tema aplikasi: manajemen catatan online\n- Stack: HTML, CSS, JS di depan, Node.js (Express) di belakang\n- Database PostgreSQL menyimpan tabel notes dan app_state\n\n## Tindak lanjut\n- [x] Kirim draf Dockerfile sebelum Jumat\n- [x] Buat repo dan undang semua anggota\n- [ ] Susun PPT presentasi UAP\n\nCatatan: demo maksimal 10 menit, sisanya tanya jawab.'
       },
       {
         title: 'Perintah Docker yang sering dipakai', tags: ['docker', 'kuliah'], color: 'blue', pinned: true, age: 5 * h, created: 6 * d,
-        body: 'Ringkasan biar tidak bolak-balik cari di dokumentasi.\n\n```\ndocker build -t noteku-web .\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f web\ndocker compose down -v\n```\n\n- `docker images` untuk melihat daftar image\n- `docker exec -it noteku-web sh` masuk ke container\n- Volume dipakai supaya data MySQL tidak hilang saat container dihapus.'
+        body: 'Ringkasan biar tidak bolak-balik cari di dokumentasi.\n\n```\ndocker compose build\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f web\ndocker compose down -v\n```\n\n- `docker images` untuk melihat daftar image\n- `docker exec -it noteku-web sh` masuk ke container\n- Volume `pgdata` dipakai supaya data PostgreSQL tidak hilang saat container dihapus.'
       },
       {
         title: 'Ide fitur NoteKu', tags: ['ide'], color: 'violet', pinned: false, age: 9 * h, created: 4 * d,
@@ -149,17 +149,22 @@
         { id: 'v1', name: 'Tugas kuliah', view: 'all', query: '', tags: ['kuliah'], sort: 'updated', layout: 'grid' },
         { id: 'v2', name: 'Ide & inspirasi', view: 'all', query: '', tags: ['ide'], sort: 'created', layout: 'list' }
       ];
-      persist();
+      saveLocal();
     }
   }
 
-  function persist() {
+  function saveLocal() {
     var payload = JSON.stringify({ notes: notes, prefs: prefs, savedViews: savedViews });
     try {
       localStorage.setItem(KEY, payload);
     } catch (e) {
       toast('Penyimpanan browser penuh. Ekspor lalu hapus sebagian catatan.', { kind: 'warn', icon: '!', duration: 6000 });
     }
+    return payload;
+  }
+
+  function persist() {
+    var payload = saveLocal();
     if (typeof fetch === 'function') {
       fetch('/api/state', {
         method: 'PUT',
@@ -1403,17 +1408,20 @@
 
   if (typeof fetch === 'function') {
     fetch('/api/state')
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) {
+        if (!r.ok) throw new Error('API error');
+        return r.json();
+      })
       .then(function (data) {
         if (data && Array.isArray(data.notes)) {
           notes = data.notes;
           savedViews = Array.isArray(data.savedViews) ? data.savedViews : savedViews;
           if (data.prefs) Object.keys(prefs).forEach(function (k) { if (data.prefs[k] !== undefined) prefs[k] = data.prefs[k]; });
-          localStorage.setItem(KEY, JSON.stringify({ notes: notes, prefs: prefs, savedViews: savedViews }));
+          saveLocal();
           applyPrefs();
           renderAll(true);
           meter();
-        } else {
+        } else if (data === null) {
           persist();
         }
       })
