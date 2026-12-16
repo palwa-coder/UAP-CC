@@ -2,10 +2,8 @@ services:
   db:
     image: postgres:16-alpine
     container_name: noteku-db
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-noteku}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-noteku123}
-      POSTGRES_DB: ${POSTGRES_DB:-noteku}
+    env_file:
+      - .env
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
