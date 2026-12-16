@@ -9,19 +9,21 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
-      - "5433:5432"
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U noteku -d noteku"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-noteku} -d ${POSTGRES_DB:-noteku}"]
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - noteku-network
     restart: unless-stopped
 
   web:
     build: .
     container_name: noteku-web
     ports:
-      - "8080:3000"
+      - "${APP_PORT:-8080}:3000"
     environment:
       PORT: 3000
       PGHOST: db
@@ -32,7 +34,19 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - noteku-network
     restart: unless-stopped
 
 volumes:
   pgdata:
+
+networks:
+  noteku-network:
+    driver: bridge
