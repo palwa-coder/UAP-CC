@@ -4,30 +4,26 @@
 
 ### Sudah Dikerjakan
 - [x] Frontend NoteKu (`src/index.html`, `src/assets/css/style.css`, `src/assets/js/app.js`)
-- [x] Backend Express & PostgreSQL (`server.js`, `package.json`)
+- [x] Backend Express & PostgreSQL (`server.js`, `package.json`, auto-seed DB, endpoint `/api/health`, `/api/state`, `/api/notes`)
 - [x] `Dockerfile` (`node:20-alpine`)
 - [x] `compose.yaml` (service `web` + `db`, volume `pgdata`, network `noteku-network`, healthcheck `web` & `db`)
 - [x] `.gitignore`, `.dockerignore`, `.env.example`
-- [x] `README.md` (tinggal isi tabel Identitas Kelompok: Nama & NPM)
+- [x] `README.md` (tinggal isi Nama lengkap & NPM anggota di tabel Identitas Kelompok)
+- [x] Diagram Arsitektur Docker (`docs/arsitektur-docker.png`)
+- [x] PPT Presentasi UAP (`docs/PPT_UAP_NoteKu.pptx`) — tinggal isi Nama & NPM + tempel screenshot demo
 - [x] `docs/checklist-demo.md`
 
-### Sisa Tugas untuk 2 Anggota Berikutnya
-1. **Isi Identitas Kelompok di `README.md`**
-   - Lengkapi Nama, NPM, dan Peran masing-masing anggota di tabel pada `README.md`.
-2. **PPT Presentasi (`docs/PPT_UAP_Kelompok-XX.pptx`)**
-   - Identitas anggota kelompok
-   - Gambaran singkat aplikasi NoteKu
-   - Diagram arsitektur Docker (`docs/arsitektur-docker.png`):
-     `Browser -> Container Web (Node.js/Express) -> Container DB (PostgreSQL) + Volume (pgdata)`
-   - Penjelasan `Dockerfile` & `compose.yaml`
-   - Screenshot hasil build, run, `docker ps`, web di browser, dan tabel `notes` di PostgreSQL
-3. **Pengujian & Screenshot (`docs/screenshots/`)**
+### Sisa Tugas Sebelum Demo
+1. **Isi Identitas Kelompok di `README.md` & Slide 1 `docs/PPT_UAP_NoteKu.pptx`**
+   - Lengkapi Nama Lengkap dan NPM masing-masing anggota kelompok.
+2. **Pengujian & Screenshot di Laptop yang Terpasang Docker (`docs/screenshots/`)**
    - `01-docker-build.png` — output `docker compose build`
    - `02-compose-up.png` — output `docker compose up -d`
    - `03-docker-ps.png` — output `docker compose ps` (status `healthy`)
    - `04-web-browser.png` — aplikasi berjalan di `http://localhost:8080`
    - `05-tabel-notes.png` — isi tabel `notes` di PostgreSQL (`SELECT id, title, pinned FROM notes;`)
-4. **Pendataan Kelompok**
+   - Tempelkan screenshot tersebut ke slide Demo pada `docs/PPT_UAP_NoteKu.pptx`.
+3. **Pendataan Kelompok**
    - Isi Nama, NPM, dan tema aplikasi di Google Sheets Daftar Kelompok UAP.
 
 ---

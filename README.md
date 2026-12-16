@@ -6,13 +6,13 @@ Aplikasi web manajemen catatan online (**NoteKu**) berbasis HTML, CSS, JavaScrip
 
 ## Identitas Kelompok
 
-| No | Nama | NPM | Peran / Tugas |
-|----|------|-----|---------------|
-| 1  | *(Isi Nama Anggota 1)* | *(NPM)* | Frontend & UI/UX (`src/`) |
-| 2  | *(Isi Nama Anggota 2)* | *(NPM)* | Dockerfile & Container Web (`Dockerfile`, `server.js`) |
-| 3  | *(Isi Nama Anggota 3)* | *(NPM)* | Database & Orkestrasi (`compose.yaml`, PostgreSQL) |
-| 4  | *(Isi Nama Anggota 4)* | *(NPM)* | Dokumentasi, `.env.example`, `.gitignore`, & Konfigurasi |
-| 5  | *(Isi Nama Anggota 5)* | *(NPM)* | PPT, Diagram Arsitektur, & Pengujian Demo (`docs/`) |
+| No | Nama / GitHub | NPM | Peran / Tugas |
+|----|---------------|-----|---------------|
+| 1  | *(Isi Nama Lengkap)* — `@palwa-coder` | *(Isi NPM)* | Frontend & UI/UX (`src/`) |
+| 2  | *(Isi Nama Lengkap)* — `@RDSaputraaa` | *(Isi NPM)* | Dockerfile, Backend Express & PostgreSQL (`Dockerfile`, `server.js`, `compose.yaml`) |
+| 3  | *(Isi Nama Lengkap)* — `@fahmifarizi` | *(Isi NPM)* | Konfigurasi Environment, Healthcheck, Network, & Dokumentasi (`.env.example`, `.gitignore`, `README.md`) |
+| 4  | *(Isi Nama Lengkap)* — `@msultanchaniago` | *(Isi NPM)* | Penyempurnaan API/DB Seed, Diagram Arsitektur, & PPT Presentasi (`server.js`, `docs/`) |
+| 5  | *(Isi Nama Lengkap Anggota 5 — hapus baris jika 4 orang)* | *(Isi NPM)* | Pengujian Demo & Pengambilan Screenshot (`docs/screenshots/`) |
 
 ---
 
@@ -21,7 +21,7 @@ Aplikasi web manajemen catatan online (**NoteKu**) berbasis HTML, CSS, JavaScrip
 **NoteKu** adalah sistem informasi manajemen catatan online berbasis web yang ringan dan responsif. Pengguna dapat membuat, mencari, menyaring berdasarkan tag/warna, menyematkan (*pin*), mengarsipkan, membuang ke sampah, serta mengekspor/mengimpor catatan dalam format Markdown/JSON. Data catatan disinkronkan antara browser dan database **PostgreSQL** melalui REST API Express.
 
 ### Arsitektur Container
-- **`web`** (`Dockerfile`, `server.js`, base `node:20-alpine`): Server Express yang menyajikan frontend statis (`src/`) dan endpoint REST API (`/api/health`, `/api/state`).
+- **`web`** (`Dockerfile`, `server.js`, base `node:20-alpine`): Server Express yang menyajikan frontend statis (`src/`) dan endpoint REST API (`/api/health`, `/api/state`, `/api/notes`).
 - **`db`** (`postgres:16-alpine`): Database PostgreSQL dengan named volume persisten `pgdata` serta healthcheck `pg_isready`.
 - **Network** (`noteku-network`): Bridge network khusus untuk komunikasi internal antar container `web` dan `db`.
 
@@ -40,7 +40,7 @@ Pastikan perangkat lunak berikut sudah terpasang dan berjalan:
 
 1. **Clone repository**
    ```bash
-   git clone <URL_REPOSITORY_GITHUB>
+   git clone https://github.com/palwa-coder/UAP-CC.git
    cd UAP-CC
    ```
 
@@ -69,6 +69,7 @@ Pastikan perangkat lunak berikut sudah terpasang dan berjalan:
 6. **Akses aplikasi di browser**
    - Aplikasi NoteKu: `http://localhost:8080` *(sesuai `APP_PORT` di `.env`)*
    - Cek endpoint healthcheck: `http://localhost:8080/api/health`
+   - Cek daftar catatan JSON: `http://localhost:8080/api/notes`
 
 7. **Menghentikan dan menghapus container (beserta volume)**
    ```bash
@@ -111,14 +112,16 @@ UAP-CC/
 ├── compose.yaml         # Konfigurasi multi-container (web + db + volume + network)
 ├── Dockerfile           # Resep build image container web (Node.js 20 Alpine)
 ├── package.json         # Manifest dependensi Node.js (express, pg)
-├── server.js            # Backend Express & koneksi PostgreSQL (/api/state, /api/health)
+├── server.js            # Backend Express & koneksi PostgreSQL (/api/state, /api/notes, /api/health)
 ├── README.md            # Dokumentasi utama repository
 ├── src/                 # Source code frontend (HTML, CSS, JS)
 │   ├── index.html
 │   └── assets/
 │       ├── css/style.css
 │       └── js/app.js
-└── docs/                # Dokumentasi presentasi, checklist demo, dan screenshot
+└── docs/                # Dokumentasi presentasi, diagram arsitektur, & checklist demo
+    ├── PPT_UAP_NoteKu.pptx
+    ├── arsitektur-docker.png
     └── checklist-demo.md
 ```
 
